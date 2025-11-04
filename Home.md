@@ -17,11 +17,11 @@ Folgende Schritte:
 2. Python-Anbindung mit pymongo
 - Installation des MongoDB-Treibers: pip install pymongo
 - Anpassung der Datei src/database/DAO.py: statt In-Memory-Struktur jetzt echte Collections
-self.client = MongoClient("mongodb://localhost:27017")
-self.db = self.client["itempool"]
-self.tasks = self.db["tasks"]
-self.materials = self.db["materials"]
-self.counters = self.db["counters"]
+    - self.client = MongoClient("mongodb://localhost:27017")
+    - self.db = self.client["itempool"]
+    - self.tasks = self.db["tasks"]
+    - self.materials = self.db["materials"]
+    - self.counters = self.db["counters"]
 - Damit werden Aufgaben und Materialien beim Registrieren automatisch in MongoDB gespeichert.
 3. Server gestartet
 python -m uvicorn src.main:app --reload
