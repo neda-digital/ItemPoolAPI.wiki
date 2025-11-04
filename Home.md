@@ -9,12 +9,12 @@ Welcome to the ItemPoolAPI wiki!
     - Über /fetchMaterialFromId habe ich erfolgreich wieder Daten abgefragt.
 
 Folgende Schritte:
-1. MongoDB installiert und eingerichtet
+**1. MongoDB installiert und eingerichtet**
 - Installation des MongoDB Community Servers unter Windows
 - Start als Windows-Service (mongod)
 - Zugriff über mongodb://localhost:27017
 - Testverbindung in MongoDB Compass
-2. Python-Anbindung mit pymongo
+**2. Python-Anbindung mit pymongo**
 - Installation des MongoDB-Treibers: pip install pymongo
 - Anpassung der Datei src/database/DAO.py: statt In-Memory-Struktur jetzt echte Collections
     - self.client = MongoClient("mongodb://localhost:27017")
@@ -23,10 +23,10 @@ Folgende Schritte:
     - self.materials = self.db["materials"]
     - self.counters = self.db["counters"]
 - Damit werden Aufgaben und Materialien beim Registrieren automatisch in MongoDB gespeichert.
-3. Server gestartet
+**3. Server gestartet**
 - python -m uvicorn src.main:app --reload
 - Die FastAPI-App läuft dann unter http://127.0.0.1:8000/docs
-4. Test einer Aufgabenregistrierung über Swagger UI
+**4. Test einer Aufgabenregistrierung über Swagger UI**
 - Endpoint: POST /registerTask
 - Beispielpayload (Aufgabe 1a):
 {
@@ -40,11 +40,11 @@ Folgende Schritte:
    - itempool.tasks → Aufgaben mit Verweisen auf Materials
    - itempool.materials → einzelne Texte, Datenbankschemata, Queries
    - itempool.counters → ID-Verwaltung
-5. Abruf gespeicherter Materialien
+**5. Abruf gespeicherter Materialien**
 - Endpoint: GET /fetchMaterialFromId?id=2
     → liefert z. B. das gespeicherte Problem-Statement mit berechneten Text-Metriken.
 
-Ergebnis:
+**Ergebnis:**
 * Die API speichert Aufgaben und Materialien jetzt dauerhaft in MongoDB.
 * Jedes registrierte Objekt kann über die API wieder abgerufen werden.
 * Compass zeigt die Collections tasks, materials und counters.
