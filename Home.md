@@ -24,8 +24,8 @@ Folgende Schritte:
     - self.counters = self.db["counters"]
 - Damit werden Aufgaben und Materialien beim Registrieren automatisch in MongoDB gespeichert.
 3. Server gestartet
-python -m uvicorn src.main:app --reload
-Die FastAPI-App läuft dann unter http://127.0.0.1:8000/docs
+- python -m uvicorn src.main:app --reload
+- Die FastAPI-App läuft dann unter http://127.0.0.1:8000/docs
 4. Test einer Aufgabenregistrierung über Swagger UI
 - Endpoint: POST /registerTask
 - Beispielpayload (Aufgabe 1a):
@@ -42,7 +42,7 @@ Die FastAPI-App läuft dann unter http://127.0.0.1:8000/docs
    - itempool.counters → ID-Verwaltung
 5. Abruf gespeicherter Materialien
 - Endpoint: GET /fetchMaterialFromId?id=2
-→ liefert z. B. das gespeicherte Problem-Statement mit berechneten Text-Metriken.
+    → liefert z. B. das gespeicherte Problem-Statement mit berechneten Text-Metriken.
 
 Ergebnis:
 * Die API speichert Aufgaben und Materialien jetzt dauerhaft in MongoDB.
