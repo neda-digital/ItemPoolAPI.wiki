@@ -8,7 +8,8 @@ Welcome to the ItemPoolAPI wiki!
     - In MongoDB Compass taucht diese unter den Collections tasks und materials auf.
     - Über /fetchMaterialFromId habe ich erfolgreich wieder Daten abgefragt.
 
-Folgende Schritte:
+
+## Folgende Schritte:
 
 **1. MongoDB installiert und eingerichtet**
 - Installation des MongoDB Community Servers unter Windows
@@ -49,7 +50,7 @@ Folgende Schritte:
 - Endpoint: GET /fetchMaterialFromId?id=2
     → liefert z. B. das gespeicherte Problem-Statement mit berechneten Text-Metriken.
 
-**Ergebnis:**
+## Ergebnis:
 * Die API speichert Aufgaben und Materialien jetzt dauerhaft in MongoDB.
 * Jedes registrierte Objekt kann über die API wieder abgerufen werden.
 * Compass zeigt die Collections tasks, materials und counters.
