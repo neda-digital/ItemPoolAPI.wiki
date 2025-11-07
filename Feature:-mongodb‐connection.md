@@ -14,26 +14,27 @@
 ### 1. MongoDB installiert und eingerichtet
 - Installation des MongoDB Community Servers unter Windows
 - Start als Windows-Service (mongod)
-- Zugriff über mongodb://localhost:27017
+- Zugriff über `mongodb://localhost:27017`
 - Testverbindung in MongoDB Compass
 
 ### 2. Python-Anbindung mit pymongo
 - Installation des MongoDB-Treibers: pip install pymongo
 - Anpassung der Datei src/database/DAO.py: statt In-Memory-Struktur jetzt echte Collections
-    - self.client = MongoClient("mongodb://localhost:27017")
-    - self.db = self.client["itempool"]
-    - self.tasks = self.db["tasks"]
-    - self.materials = self.db["materials"]
-    - self.counters = self.db["counters"]
+    ```- self.client = MongoClient("mongodb://localhost:27017")
+    self.db = self.client["itempool"]
+    self.tasks = self.db["tasks"]
+    self.materials = self.db["materials"]
+    self.counters = self.db["counters"]```
 - Damit werden Aufgaben und Materialien beim Registrieren automatisch in MongoDB gespeichert.
 
 ### 3. Server gestartet
-- python -m uvicorn src.main:app --reload
-- Die FastAPI-App läuft dann unter http://127.0.0.1:8000/docs
+- `python -m uvicorn src.main:app --reload`
+- Die FastAPI-App läuft dann unter `http://127.0.0.1:8000/docs`
 
 ### 4. Test einer Aufgabenregistrierung über Swagger UI
-- Endpoint: POST /registerTask
+- Endpoint: POST `/registerTask`
 - Beispielpayload (Aufgabe 1a):
+```json
 {
   "type": "sql",
   "task": {
@@ -41,13 +42,14 @@
     "task_solutions": { ... }
   }
 }
+```
 - Nach erfolgreichem 200 OK erscheinen die Daten in MongoDB Compass:
    - itempool.tasks → Aufgaben mit Verweisen auf Materials
    - itempool.materials → einzelne Texte, Datenbankschemata, Queries
    - itempool.counters → ID-Verwaltung
 
 ### 5. Abruf gespeicherter Materialien
-- Endpoint: GET /fetchMaterialFromId?id=2
+- Endpoint: GET `/fetchMaterialFromId?id=2`
     → liefert z. B. das gespeicherte Problem-Statement mit berechneten Text-Metriken.
 
 ### Ergebnis:
