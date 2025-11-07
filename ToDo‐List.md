@@ -15,3 +15,7 @@ If you would like additional features, describe them here and perhaps open an is
 - [x] Aufteilung der Datei in mehrere Teile: models.py, router.py, main.py (Hauptcode), controller.py (Anlegen von TaskMaterial, Berechnung der Metadaten etc.)
 - [x] Anbindung einer echten Datenbank (MongoDB)
 - [x] Beispielanfragen für großes Meeting vorbereiten und vorstellen
+
+## Item Pool Schema Considerations
+
+[Sheets-Link](https://docs.google.com/spreadsheets/d/1KoMPBrpQwkc_MqvEMF8f3S4bohgVmD9xl5TsExAQftQ/edit?gid=1482087079#gid=1482087079)
