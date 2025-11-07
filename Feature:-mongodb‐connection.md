@@ -58,3 +58,16 @@
 * Compass zeigt die Collections tasks, materials und counters.
 * Die Aufgabe 1a wurde erfolgreich gespeichert und abgerufen.
 * Die nächste Aufgabe 1b konnte mit demselben Mechanismus registriert werden.
+
+#### Zusatzinfos (aus vorgehensweise.txt)
+MongoDB Compass öffnen - auf localhost:27017 klicken und connecten
+
+python -m uvicorn src.main:app --reload
+
+http://127.0.0.1:8000/docs
+
+Aufgabe registrieren
+
+Im MongoDB Compass unbedingt links und rechts refreshen!!!
+
+Über /fetchMaterialFromId jeweilige ID abrufen
